@@ -1,0 +1,9 @@
+#!/bin/bash -l
+#SBATCH --partition=compute
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH --time 96:00:00
+#SBATCH --mem=50G
+#SBATCH --ntasks=30
+module load singularity
+singularity exec docker_image.sif python communication/main.py --comp deigo --arg_name entropy_only_top --alpha None --normal_alpha 0.05 --target_entropy -1.5 --watch False --be_near False --push_forward False --push_left False --push_right False  --agents $agents_per_job --previous_agents $previous_agents
